@@ -1,0 +1,192 @@
+/* Component CSS for EA design system: buttons, cards, tags, inputs */
+
+.ea-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-weight: var(--w-semibold);
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  text-decoration: none;
+  transition:
+    transform 0.35s var(--ease-spring),
+    box-shadow 0.35s var(--ease-io),
+    border-color 0.2s var(--ease-io);
+}
+.ea-btn > * { position: relative; z-index: 2; }
+
+.ea-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: translateY(100%);
+  transition: transform 0.45s var(--ease-swing);
+}
+
+.ea-btn-black {
+  background: var(--ink);
+  color: var(--white);
+  padding: 14px 32px;
+}
+.ea-btn-black::before { background: var(--white); }
+.ea-btn-black:hover {
+  color: var(--ink);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: var(--shadow-blue);
+}
+.ea-btn-black:hover::before { transform: translateY(0); }
+
+.ea-btn-blue {
+  background: var(--blue);
+  color: var(--white);
+  padding: 14px 32px;
+}
+.ea-btn-blue::before { background: var(--blue-dark); }
+.ea-btn-blue:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-blue);
+}
+.ea-btn-blue:hover::before { transform: translateY(0); }
+
+.ea-btn-white {
+  background: var(--white);
+  color: var(--blue);
+  padding: 14px 34px;
+  border-color: var(--border);
+}
+.ea-btn-white::before { background: var(--ink); }
+.ea-btn-white:hover { color: var(--white); transform: translateY(-2px); }
+.ea-btn-white:hover::before { transform: translateY(0); }
+
+.ea-btn-outline-white {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255,255,255,0.35);
+  padding: 12px 28px;
+}
+.ea-btn-outline-white:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: var(--white);
+}
+
+/* Petrona italic pill — seen in sidebar + primary CTA of SOC page */
+.ea-btn-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  padding: 14px 30px;
+  border-radius: var(--r-pill);
+  background: var(--ink-deep);
+  color: var(--cream);
+  border: 1px solid var(--blue-tint);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  transition: background 0.2s var(--ease-io), transform 0.3s var(--ease-spring);
+}
+.ea-btn-italic:hover { background: #000; transform: translateY(-2px); }
+
+.ea-btn-italic-blue {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 22px;
+  padding: 20px 40px;
+  border-radius: 50px;
+  background: var(--blue);
+  color: var(--cream);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  transition: background 0.2s var(--ease-io), transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-io);
+}
+.ea-btn-italic-blue:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-blue);
+}
+
+/* Tag / chip */
+.ea-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  background: var(--blue-paler);
+  color: var(--blue-bright);
+  font-family: var(--font-sans);
+  font-weight: var(--w-semibold);
+  font-size: 13px;
+  letter-spacing: 0.023em;
+  line-height: 1.23;
+}
+
+/* Status badge (success) */
+.ea-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: var(--success-bg);
+  color: var(--success);
+  font-family: var(--font-sans);
+  font-weight: var(--w-semibold);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ea-status-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--success-dot);
+}
+
+/* Cards */
+.ea-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-card);
+}
+.ea-card-lg {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--r-3xl);
+}
+
+/* Inputs */
+.ea-input {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: var(--w-regular);
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  padding: 12px 20px;
+  outline: none;
+  transition: border-color 0.2s var(--ease-io), box-shadow 0.2s var(--ease-io);
+}
+.ea-input::placeholder { color: var(--ink-light); }
+.ea-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(43,78,240,0.12);
+}
+
+/* Section-label already defined in colors_and_type.css */

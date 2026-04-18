@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quill — Rough voice notes, publish-ready posts.</title>
+
+<link rel="stylesheet" href="styles/colors_and_type.css" />
+<link rel="stylesheet" href="styles/components.css" />
+<link rel="stylesheet" href="quill.css" />
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- Tweaks panel (hidden by default, toggled by host toolbar) -->
+<div id="tweaks" class="q-tweaks">
+  <h5>Tweaks</h5>
+  <div class="row">
+    <label>Accent</label>
+    <input type="color" id="tw-accent" />
+  </div>
+  <div class="row">
+    <label>Canvas</label>
+    <select id="tw-canvas">
+      <option value="cream">Cream</option>
+      <option value="white">White</option>
+      <option value="paper">Paper</option>
+    </select>
+  </div>
+  <div class="row">
+    <label>Hero headline</label>
+    <select id="tw-hero">
+      <option value="a">Rough voice notes, publish-ready posts.</option>
+      <option value="b">Talk it. Ship it. Repeat.</option>
+      <option value="c">Your voice, on your blog, by Tuesday.</option>
+    </select>
+  </div>
+</div>
+
+<script type="text/babel" src="components/Icons.jsx"></script>
+<script type="text/babel" src="components/HeroNav.jsx"></script>
+<script type="text/babel" src="components/Features.jsx"></script>
+<script type="text/babel" src="components/Rest.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "#f06e28",
+  "canvas": "paper",
+  "hero": "a"
+}/*EDITMODE-END*/;
+
+const App = () => {
+  const [tweaks, setTweaks] = React.useState(TWEAK_DEFAULTS);
+
+  // apply tweaks
+  React.useEffect(() => {
+    document.documentElement.style.setProperty('--blue', tweaks.accent);
+    document.documentElement.style.setProperty('--blue-bright', tweaks.accent);
+    const canvasMap = { cream: '#FEFFF8', white: '#FFFFFF', paper: '#F6F4EA' };
+    document.documentElement.style.setProperty('--cream', canvasMap[tweaks.canvas] || '#FEFFF8');
+  }, [tweaks]);
+
+  // edit-mode protocol
+  React.useEffect(() => {
+    const panel = document.getElementById('tweaks');
+    const onMsg = (e) => {
+      const d = e.data || {};
+      if (d.type === '__activate_edit_mode') panel.classList.add('visible');
+      if (d.type === '__deactivate_edit_mode') panel.classList.remove('visible');
+    };
+    window.addEventListener('message', onMsg);
+    // now announce
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+    // wire inputs
+    const accent = document.getElementById('tw-accent');
+    const canvas = document.getElementById('tw-canvas');
+    const hero = document.getElementById('tw-hero');
+    accent.value = tweaks.accent;
+    canvas.value = tweaks.canvas;
+    hero.value = tweaks.hero;
+    const persist = (edits) => {
+      setTweaks(t => ({ ...t, ...edits }));
+      window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+    };
+    accent.addEventListener('input', e => persist({ accent: e.target.value }));
+    canvas.addEventListener('change', e => persist({ canvas: e.target.value }));
+    hero.addEventListener('change', e => persist({ hero: e.target.value }));
+
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  // scroll fade-in
+  React.useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.q-fade').forEach(n => io.observe(n));
+    return () => io.disconnect();
+  });
+
+  // swap hero copy based on tweak
+  React.useEffect(() => {
+    const el = document.querySelector('.q-hero .q-h1');
+    if (!el) return;
+    const heroes = {
+      a: 'Rough voice notes, <em>publish-ready</em> posts.',
+      b: 'Talk it. <em>Ship it.</em> Repeat.',
+      c: 'Your voice, <em>on your blog</em>, by Tuesday.',
+    };
+    el.innerHTML = heroes[tweaks.hero] || heroes.a;
+  }, [tweaks.hero]);
+
+  return (
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <Logos />
+        <Values />
+        <Features />
+        <How />
+        <Testimonial />
+        <Pricing />
+        <Faq />
+        <FinalCta />
+      </main>
+      <Footer />
+    </>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
